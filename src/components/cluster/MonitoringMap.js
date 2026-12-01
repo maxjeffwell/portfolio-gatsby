@@ -63,7 +63,18 @@ export default function MonitoringMap({
       `}</style>
       <svg
         viewBox={`0 0 ${width} ${height}`}
-        style={{ width: '100%', minWidth: 900, display: 'block', fontFamily: FONT }}
+        // geometricPrecision: the layout works out how many characters fit a
+        // box from the font's advance, without measuring. With hinting on, a
+        // browser rounds each character up to a whole pixel at the drawn size
+        // (0.66 em instead of 0.6 was measured), and long lines ran past the
+        // right edge of their box. This keeps the advances exact.
+        style={{
+          width: '100%',
+          minWidth: 900,
+          display: 'block',
+          fontFamily: FONT,
+          textRendering: 'geometricPrecision',
+        }}
         role="img"
         aria-label={ariaLabel}
       >
