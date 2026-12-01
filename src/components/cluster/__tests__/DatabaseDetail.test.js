@@ -27,10 +27,10 @@ describe('quorumText', () => {
   });
 
   it('says whether a failover is possible, and whether a sentinel can still be lost', () => {
-    expect(text(3)).toBe('3/3 sentinels · can fail over');
-    expect(text(2)).toBe('2/3 sentinels · can fail over, no spare');
-    expect(text(1)).toBe('1/3 sentinels · cannot fail over');
-    expect(text(0)).toBe('0/3 sentinels · cannot fail over');
+    expect(text(3)).toBe('3/3 · can fail over');
+    expect(text(2)).toBe('2/3 · no spare');
+    expect(text(1)).toBe('1/3 · no failover');
+    expect(text(0)).toBe('0/3 · no failover');
   });
 
   it('colours each state, so none falls back to the default text colour', () => {
@@ -39,12 +39,19 @@ describe('quorumText', () => {
     expect(new Set(colors).size).toBe(4);
   });
 
+  it('fits on one line beside its label in the side panel', () => {
+    // The healthy text wrapped at 29 characters; about 21 fit next to the label.
+    [3, 2, 1, 0, null].forEach((r) =>
+      expect(quorumText({ reachable: r, sentinels: 3 }).text.length).toBeLessThanOrEqual(20)
+    );
+  });
+
   it('does not report missing data as zero', () => {
     expect(text(null)).toBe('not known');
   });
 
   it('needs a real majority, not half', () => {
-    expect(text(2, 4)).toBe('2/4 sentinels · cannot fail over');
-    expect(text(3, 5)).toBe('3/5 sentinels · can fail over, no spare');
+    expect(text(2, 4)).toBe('2/4 · no failover');
+    expect(text(3, 5)).toBe('3/5 · no spare');
   });
 });
