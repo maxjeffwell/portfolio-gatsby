@@ -90,16 +90,16 @@ export function backupText(backup, now = Date.now()) {
 // Sentinel quorum, for databases guarded by Redis Sentinel: how many sentinels
 // can reach the majority needed to promote the replica. All of them is good;
 // a majority still fails over but has no spare; fewer cannot fail over at all.
+// The text is kept short enough to share one line with its label in the side
+// panel: the sentinels themselves are listed in the rows just above.
 export function quorumText(quorum) {
   if (!quorum) return null;
   const { reachable, sentinels } = quorum;
   if (reachable == null) return { text: 'not known', color: COLORS.gray };
-  const count = `${reachable}/${sentinels} sentinels`;
+  const count = `${reachable}/${sentinels}`;
   if (reachable >= sentinels) return { text: `${count} · can fail over`, color: COLORS.green };
-  if (reachable > sentinels / 2) {
-    return { text: `${count} · can fail over, no spare`, color: COLORS.amber };
-  }
-  return { text: `${count} · cannot fail over`, color: COLORS.red };
+  if (reachable > sentinels / 2) return { text: `${count} · no spare`, color: COLORS.amber };
+  return { text: `${count} · no failover`, color: COLORS.red };
 }
 
 export default function DatabaseDetail({ database, apps }) {
