@@ -215,6 +215,10 @@ export const DATABASE_TOPOLOGY_QUERY = gql`
           machineName
           ready
         }
+        quorum {
+          reachable
+          sentinels
+        }
         storage
         backups {
           name

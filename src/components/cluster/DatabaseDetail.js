@@ -87,6 +87,21 @@ export function backupText(backup, now = Date.now()) {
   return backup.status === 'OFFLINE' ? `overdue, last ${age}` : age;
 }
 
+// Sentinel quorum, for databases guarded by Redis Sentinel: how many sentinels
+// can reach the majority needed to promote the replica. All of them is good;
+// a majority still fails over but has no spare; fewer cannot fail over at all.
+export function quorumText(quorum) {
+  if (!quorum) return null;
+  const { reachable, sentinels } = quorum;
+  if (reachable == null) return { text: 'not known', color: COLORS.gray };
+  const count = `${reachable}/${sentinels} sentinels`;
+  if (reachable >= sentinels) return { text: `${count} · can fail over`, color: COLORS.green };
+  if (reachable > sentinels / 2) {
+    return { text: `${count} · can fail over, no spare`, color: COLORS.amber };
+  }
+  return { text: `${count} · cannot fail over`, color: COLORS.red };
+}
+
 export default function DatabaseDetail({ database, apps }) {
   if (!database) {
     return (
@@ -102,6 +117,7 @@ export default function DatabaseDetail({ database, apps }) {
   const usedBy = apps.filter((app) => app.databases.includes(database.id));
   const ready = database.instances.filter((i) => i.ready).length;
   const hosted = database.storage === 'EXTERNAL';
+  const quorum = quorumText(database.quorum);
 
   return (
     <Card>
@@ -132,6 +148,15 @@ export default function DatabaseDetail({ database, apps }) {
           <Value>{inst.machineName}</Value>
         </Row>
       ))}
+      {quorum && (
+        <Row>
+          <span>
+            <Dot $color={quorum.color} />
+            Failover quorum
+          </span>
+          <Value $color={quorum.color}>{quorum.text}</Value>
+        </Row>
+      )}
 
       <SectionTitle>STORAGE</SectionTitle>
       <Row>
