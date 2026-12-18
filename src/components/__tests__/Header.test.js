@@ -6,7 +6,7 @@ import { mockMatchMedia } from '../../test-utils';
 
 // Mock @docsearch/react (uses TransformStream which is unavailable in JSDOM)
 jest.mock('@docsearch/react', () => ({
-  DocSearch: function MockDocSearch() {
+  DocSearchAI: function MockDocSearchAI() {
     return null;
   },
 }));

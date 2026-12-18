@@ -40,18 +40,15 @@ import { wrapRootElement as wrap } from './src/wrap-root-element';
   }
 })();
 
-// One-time cleanup of saved Ask AI conversations.
-// The search box keeps past chats in localStorage and sends them back as history. Chats
-// saved before the move to Agent Studio contain the retired assistant's `searchIndex` tool
-// calls; replaying them makes the new agent fail ("attempted to call tool 'searchIndex'").
-// The storage key is derived from the index name, which did not change, so drop it once.
+// Cleanup of Ask AI conversations saved by DocSearch v4.
+// Those chats held the retired assistant's `searchIndex` tool calls, which made the new
+// agent fail when replayed as history. v5 no longer reads that storage key at all.
 export const onClientEntry = () => {
-  const FLAG = 'docsearch-askai-agent-studio-v1';
   try {
-    if (!window.localStorage.getItem(FLAG)) {
-      window.localStorage.removeItem('__DOCSEARCH_ASKAI_CONVERSATIONS__el-jefe-me-askai');
-      window.localStorage.setItem(FLAG, '1');
-    }
+    // DocSearch v5 keeps chats under a key based on the application ID, so this old
+    // v4 key is never read again. Removing it is harmless on every load.
+    window.localStorage.removeItem('__DOCSEARCH_ASKAI_CONVERSATIONS__el-jefe-me-askai');
+    window.localStorage.removeItem('docsearch-askai-agent-studio-v1');
   } catch (e) {
     // storage unavailable (private mode, blocked): nothing saved, nothing to clean
   }

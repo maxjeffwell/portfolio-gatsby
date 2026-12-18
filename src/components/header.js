@@ -6,9 +6,10 @@ import MyLogo from './myLogo';
 import SSRSafeDarkModeToggle from './SSRSafeDarkModeToggle';
 import ClientOnlyIcon from './ClientOnlyIcon';
 
+// DocSearch v5: DocSearchAI = keyword search plus the Agent Studio chat ("Ask AI").
 const DocSearch = lazy(() =>
   Promise.all([import('@docsearch/react'), import('@docsearch/css')]).then(([mod]) => ({
-    default: mod.DocSearch,
+    default: mod.DocSearchAI,
   }))
 );
 
@@ -477,15 +478,11 @@ function Header() {
               <Suspense fallback={null}>
                 <DocSearch
                   appId="E2O1YZJVJI"
-                  indexName="el-jefe-me"
                   apiKey="e036cac75dbca995c2c61173f72c05e2"
-                  askAi={{
-                    // Agent Studio agent (the legacy Ask AI assistant g2MyPVDcN5aX was retired
-                    // by Algolia; DocSearch v4 reaches Agent Studio with agentStudio: true).
-                    assistantId: '527a3ef3-c63d-45c4-ae36-8501b9f09f60',
-                    agentStudio: true,
-                    indexName: 'el-jefe-me-askai',
-                  }}
+                  // keyword results come from this index
+                  indices={['el-jefe-me']}
+                  // Agent Studio agent; it searches el-jefe-me-askai (set on the agent itself)
+                  askAi={{ agentId: '527a3ef3-c63d-45c4-ae36-8501b9f09f60' }}
                 />
               </Suspense>
             </StyledBox>
