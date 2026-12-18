@@ -105,7 +105,6 @@ describe('Header', () => {
 
       expect(screen.getByText('Bio')).toBeInTheDocument();
       expect(screen.getByText('Projects')).toBeInTheDocument();
-      expect(screen.getByText('Blog')).toBeInTheDocument();
       expect(screen.getByText('Contact')).toBeInTheDocument();
     });
 
@@ -119,7 +118,6 @@ describe('Header', () => {
       expect(screen.getByText('Home').closest('a')).toHaveAttribute('href', '/');
       expect(screen.getByText('Bio').closest('a')).toHaveAttribute('href', '/about');
       expect(screen.getByText('Projects').closest('a')).toHaveAttribute('href', '/projects');
-      expect(screen.getByText('Blog').closest('a')).toHaveAttribute('href', '/blog');
       expect(screen.getByText('Contact').closest('a')).toHaveAttribute('href', '/contact');
     });
 
@@ -323,7 +321,7 @@ describe('Header', () => {
         expect(screen.getByText('Home')).toBeInTheDocument();
       });
 
-      const menuItems = ['Home', 'Bio', 'Projects', 'Blog', 'Contact'];
+      const menuItems = ['Home', 'Bio', 'Projects', 'Contact'];
       menuItems.forEach((item) => {
         expect(screen.getByText(item)).toBeInTheDocument();
       });

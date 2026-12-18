@@ -2,7 +2,7 @@ module.exports = {
   ci: {
     collect: {
       staticDistDir: './public',
-      url: ['/', '/about/', '/projects/', '/blog/', '/contact/', '/cluster/'],
+      url: ['/', '/about/', '/projects/', '/contact/', '/cluster/'],
       numberOfRuns: 3,
     },
     assert: {

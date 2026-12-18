@@ -5,7 +5,6 @@ const pages = [
   { name: 'about', path: '/about/' },
   // Projects page skipped: 20 autoPlay loop videos and 10 InView-animated
   // cards prevent stable screenshots even after pausing videos/killing RAF.
-  { name: 'blog', path: '/blog/' },
   { name: 'contact', path: '/contact/' },
 ];
 

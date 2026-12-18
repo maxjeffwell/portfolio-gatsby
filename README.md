@@ -641,7 +641,6 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 - 🔄 Advanced SEO optimizations
 
 ### Version 1.2 (Planned)
-- 📝 Blog section with MDX support
 - 📝 CMS integration for content management
 - 📝 Advanced analytics implementation
 - 📝 Multi-language support

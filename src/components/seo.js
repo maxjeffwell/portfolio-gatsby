@@ -72,13 +72,6 @@ function SEO({ description, lang, meta, keywords, title, image, slug, pathname, 
         case 'contact':
           enhancedKeywords.unshift('hire developer', 'freelance web developer', 'react consultant');
           break;
-        case 'blog':
-          enhancedKeywords.unshift(
-            'web development blog',
-            'react tutorials',
-            'javascript articles'
-          );
-          break;
         default:
           // Homepage - prioritize core skills
           enhancedKeywords.unshift('full stack developer', 'react developer', 'node.js developer');
@@ -140,15 +133,6 @@ function SEO({ description, lang, meta, keywords, title, image, slug, pathname, 
 
         case 'contact':
           return `Hire ${baseBrand} | ${primarySkill}`;
-
-        case 'blog':
-          if (pathSegments.length > 1) {
-            const postSlug = pathSegments[1]
-              .replace(/-/g, ' ')
-              .replace(/\b\w/g, (l) => l.toUpperCase());
-            return `${postSlug} | ${baseBrand} Blog`;
-          }
-          return `Development Blog | ${baseBrand}`;
 
         default:
           // Homepage or unknown page
