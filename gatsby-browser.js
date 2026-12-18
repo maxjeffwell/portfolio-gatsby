@@ -40,6 +40,23 @@ import { wrapRootElement as wrap } from './src/wrap-root-element';
   }
 })();
 
+// One-time cleanup of saved Ask AI conversations.
+// The search box keeps past chats in localStorage and sends them back as history. Chats
+// saved before the move to Agent Studio contain the retired assistant's `searchIndex` tool
+// calls; replaying them makes the new agent fail ("attempted to call tool 'searchIndex'").
+// The storage key is derived from the index name, which did not change, so drop it once.
+export const onClientEntry = () => {
+  const FLAG = 'docsearch-askai-agent-studio-v1';
+  try {
+    if (!window.localStorage.getItem(FLAG)) {
+      window.localStorage.removeItem('__DOCSEARCH_ASKAI_CONVERSATIONS__el-jefe-me-askai');
+      window.localStorage.setItem(FLAG, '1');
+    }
+  } catch (e) {
+    // storage unavailable (private mode, blocked): nothing saved, nothing to clean
+  }
+};
+
 export const wrapRootElement = ({ element }) => {
   return <StyleSheetManager>{wrap({ element })}</StyleSheetManager>;
 };
